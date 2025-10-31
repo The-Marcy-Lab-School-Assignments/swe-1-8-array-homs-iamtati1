@@ -1,26 +1,22 @@
-const filterVipUsers = (users, vipUserIdsSet) => {
-  const vipUserObjects = [];
+const filterVipUsers = (users, vipUserIdsSet) =>
+  users.filter(user => vipUserIdsSet.has(user.id));
 
-  for (let i = 0; i < users.length; i++) {
-    const user = users[i];
-    if (vipUserIdsSet.has(user.id)) {
-      vipUserObjects.push(user);
-    }
-  }
+// Example usage:
+const users = [
+  { id: 1, name: "Tati" },
+  { id: 2, name: "Tatiana" }
+];
 
-  return vipUserObjects;
-};
+const vipIds = new Set([2]);
+
+const vipUsers = filterVipUsers(users, vipIds);
+console.log(vipUsers);
 
 const multiplicativeAverage = (nums) => {
-  let product = 1;
-
-  for (let i = 0; i < nums.length; i++) {
-    const num = nums[i];
-    product *= num;
-  }
-
+  const product = nums.reduce((acc, num) => acc * num, 1);
   return product / nums.length;
 };
+console.log(multiplicativeAverage([1, 2, 3, 4, 5]));
 
 module.exports = {
   filterVipUsers,
